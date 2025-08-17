@@ -1,12 +1,24 @@
+.products {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
 .products h2 {
-  color: white;
-  margin: 2rem auto;
+  color: #222;
+  margin-bottom: 2rem;
   text-align: center;
   text-transform: uppercase;
+  font-size: 2rem;
+  font-weight: bold;
 }
 
 .products ul {
   list-style: none;
   margin: 0;
   padding: 0;
+
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.5rem;
 }
