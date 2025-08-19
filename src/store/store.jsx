@@ -5,7 +5,7 @@ import notificationReducer from "./ui-slice";
 const store = configureStore({
   reducer: {
     cart: cartReducer,
-    notification: notificationReducer,
+    ui: notificationReducer,
   },
 });
 

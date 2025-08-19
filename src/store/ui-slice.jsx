@@ -1,9 +1,8 @@
 import { createSlice } from "@reduxjs/toolkit";
-import { act } from "react";
 
 const uiSlice = createSlice({
   name: "ui",
-  initialState: { notification: null },
+  initialState: { notification: null, visible: false },
   reducers: {
     showNotification(state, action) {
       state.notification = {
@@ -12,8 +11,11 @@ const uiSlice = createSlice({
         message: action.payload.message,
       };
     },
+    toggleCart(state) {
+      state.visible = !state.visible;
+    },
   },
 });
 
 export default uiSlice.reducer;
-export const { showNotification } = uiSlice.actions;
+export const { showNotification, toggleCart } = uiSlice.actions;

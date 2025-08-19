@@ -1,20 +1,19 @@
 import { createSlice } from "@reduxjs/toolkit";
+import { act } from "react";
 
 const cartSlice = createSlice({
   name: "cart",
   initialState: {
-    visible: false,
     items: [], // {id, title, price, quantity, totalPrice}
     totalQuantity: 0,
+    changed: false,
   },
   reducers: {
-    toggleCart(state) {
-      state.visible = !state.visible;
-    },
     addItemToCart(state, action) {
       const newItem = action.payload;
       const existingItem = state.items.find((item) => item.id === newItem.id);
       state.totalQuantity++;
+      state.changed = true;
       if (!existingItem) {
         state.items.push({
           id: newItem.id,
@@ -32,6 +31,7 @@ const cartSlice = createSlice({
       const id = action.payload;
       const existingItem = state.items.find((item) => item.id === id);
       state.totalQuantity--;
+      state.changed = true;
       if (existingItem.quantity === 1) {
         state.items = state.items.filter((item) => item.id !== id);
       } else {
@@ -39,9 +39,14 @@ const cartSlice = createSlice({
         existingItem.totalPrice -= existingItem.price;
       }
     },
+    replaceCart(state, action) {
+      state.items = action.payload.items;
+      state.totalQuantity = action.payload.totalQuantity;
+    },
   },
 });
 
-export const { toggleCart, addItemToCart, removeItemFromCart } =
+export const { addItemToCart, removeItemFromCart, replaceCart } =
   cartSlice.actions;
+
 export default cartSlice.reducer;
